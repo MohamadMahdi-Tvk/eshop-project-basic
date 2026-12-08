@@ -207,7 +207,7 @@ class Product(models.Model):
 # Product.objects.filter(title__contains="s20")
 
 # __icontains: مثل کانتینز هست اما حروف بزرگ و کوچک برایش اهمیتی ندارد
-# Product.objects.filter(title__contains="Samsung")
+# Product.objects.filter(title__icontains="Samsung")
 
 # نکته: چون دستوراتی که ما مینویسیم به دستورات دیتابیسی تبدیل میشوند، برخی دیتابیس ها در یکسری موارد
 # تفاوت دارند، مثلا در sqlite مهم نیست برایش دستور contains یا icontains رو مشخص کنیم و در نهایت
@@ -233,7 +233,7 @@ class Product(models.Model):
 # اگر ترکیبی استفاده میکنیم باید حتما قسمت Q اول نوشته شود و سپس در پارامتر های بعدی میتونیم بصورت حالت پیش فرض عادی بنویسیم
 # اما میتونیم گزاره عادی هم داخل Q ایجاد کنیم و مشکلی ندارد:
 # Product.objects.filter(Q(is_active=True) | Q(rating__gt=3), Q(rating__lt=5))
-# الان چون در گزاره عادی از Q استفاده کردیم، میتونیم اولین پارامتر هم آن را بنویسیم:
+# الان چون در گزاره عادی از Q استفاده کردیم، میتونیم در اولین پارامتر هم آن را بنویسیم:
 # Product.objects.filter(Q(rating__lt=5), Q(is_active=True) | Q(rating__gt=3))
 
 # نکته مهم -> در زمانی که ما دستوری را ایجاد میکنیم و داخل یک متغییری میریزیم مثل:
@@ -300,7 +300,7 @@ class Product(models.Model):
 # ----------------------------------------------------------------------------------------------------------------------
 # db_index = True -> slug = models.SlugField(default="", null=False, db_index=True, blank=True, editable=False)
 
-# ما از این فیلد زیاد استفاده میکنیم، مخصوصا در واکشی اطلاعات زمانی که آنرا میدهیم تا آن آبجکت را پیدا کنیم
+# ما از این فیلد (slug) زیاد استفاده میکنیم، مخصوصا در واکشی اطلاعات زمانی که آنرا میدهیم تا آن آبجکت را پیدا کنیم
 # زمانی که ما مقدار db_index را روی True تنظیم میکنیم، نحوه ی واکشی اطلاعات رو جور دیگری درنظر میگیرد، یعنی باعث میشه دیتای ما
 # در دیتابیس به نحوی ذخیره شود که کوئری زدن روی آن، سرعت و پرفرمنس بالاتری داشته باشد
 # مقدار id هم بصورت اتوماتیک index هست
@@ -335,7 +335,7 @@ class Product(models.Model):
 # فیلد category همان فیلد مربوط به relation ماست
 
 # بدست آوردن عنوان دسته بندی از طریق فیلد category که فیلد ارتباطی مدل است:
-# 1. from product_module.models import Product, ProductCategoryپ
+# 1. from product_module.models import Product, ProductCategory
 # 2. iphone = Product.objects.all()[0]
 # 3. iphone.category.title
 # عملا ما از داخل محصول، به دسته بندی که آن محصول دارد، دسترسی داریم و میتونیم فیلد های آن را واکشی کنیم
